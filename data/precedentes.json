@@ -1134,27 +1134,6 @@
   "link_stj": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1448&cod_tema_final=1448"
  },
  {
-  "id": "Tema 1449",
-  "tipo": "Tema",
-  "numero": 1449,
-  "orgao": "2ª Seção",
-  "area": "Execução e coletivas",
-  "materia": "Chamamento ao processo no cumprimento de sentença coletiva",
-  "alcance": "Só REsp/AREsp (2º grau e STJ)",
-  "grupo": "Só REsp/AREsp",
-  "providencia": "O 1º grau julga normalmente: a suspensão atinge só recursos especiais e agravos no 2º grau e no STJ.",
-  "observacoes": "",
-  "reclassificar": false,
-  "conferido_em": "2026-11-06",
-  "situacao": "Afetado",
-  "primeira_afetacao": "2026-06-17",
-  "questao": "Definir, nas hipóteses de cumprimento individual de sentença coletiva em que se estabeleceu a condenação solidária dos réus, o cabimento do chamamento ao processo dos litisconsortes e o reflexo desse ato em relação à competência da Justiça Estadual.",
-  "ordem_suspensao": "Há determinação de suspensão do processamento de todos os recursos especiais e dos agravos em recurso especial, em trâmite nos Tribunais locais ou no Superior Tribunal de Justiça, que versem sobre idêntica questão, a fim de assegurar a isonomia e a seguraça jurídica.",
-  "tese": "",
-  "processo_paradigma": "REsp 2252052",
-  "link_stj": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1449&cod_tema_final=1449"
- },
- {
   "id": "Tema 1450",
   "tipo": "Tema",
   "numero": 1450,
