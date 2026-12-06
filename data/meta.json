@@ -1,21 +1,21 @@
 {
- "atualizado_em": "2026-12-03T09:30:04+00:00",
- "base_stj": "2026-12-04T17:34:20.508969",
+ "atualizado_em": "2026-12-06T09:20:52+00:00",
+ "base_stj": "2026-12-05T17:17:39.495817",
  "contagens": {
-  "total": 65,
+  "total": 62,
   "por_grupo": {
-   "Sem suspensão ou sem ordem": 19,
+   "Sem suspensão ou sem ordem": 17,
    "Suspende o 1º grau": 10,
    "A classificar": 2,
-   "Só REsp/AREsp": 32,
+   "Só REsp/AREsp": 31,
    "A conferir": 1,
    "Já julgado": 1
   }
  },
  "classificacao_conferida_em": "2026-11-27",
  "ultima_tentativa": {
-  "em": "2026-12-05T09:21:18+00:00",
+  "em": "2026-12-06T09:20:52+00:00",
   "status": "ok",
-  "detalhe": "0 mudança(s) · GitHub Actions"
+  "detalhe": "6 mudança(s) · GitHub Actions"
  }
 }

@@ -1,5 +1,47 @@
 [
  {
+  "data": "2026-12-06T09:20:52+00:00",
+  "id": "Tema 1254",
+  "tipo": "situacao",
+  "texto": "Situação: Afetado → Em Julgamento.",
+  "materia": "Prescrição para habilitação de herdeiros"
+ },
+ {
+  "data": "2026-12-06T09:20:52+00:00",
+  "id": "Tema 1345",
+  "tipo": "situacao",
+  "texto": "Situação: Afetado → Em Julgamento.",
+  "materia": "Validade de citação por WhatsApp/redes sociais"
+ },
+ {
+  "data": "2026-12-06T09:20:52+00:00",
+  "id": "Tema 1450",
+  "tipo": "situacao",
+  "texto": "Situação: Afetado → Mérito Julgado.",
+  "materia": "Deferimento tácito da gratuidade da justiça"
+ },
+ {
+  "data": "2026-12-06T09:20:52+00:00",
+  "id": "Tema 1180",
+  "tipo": "saiu",
+  "texto": "Saiu da lista de pendentes: Acórdão Publicado. Tese: O termo inicial de contagem dos prazos processuais, nas hipóteses de duplicidade de intimações – publicação no Diário de Justiça Eletrônico (DJe ou DJEN) e intimação pelo portal eletrônico – é o previsto no art. 5º da Lei n. 11.419/2006 (intimação pelo portal eletrônico), norma d",
+  "materia": "Termo inicial do prazo: intimação eletrônica x DJe"
+ },
+ {
+  "data": "2026-12-06T09:20:52+00:00",
+  "id": "Tema 1451",
+  "tipo": "saiu",
+  "texto": "Saiu da lista de pendentes: Cancelado.",
+  "materia": "Foro do cumprimento de sentença coletiva"
+ },
+ {
+  "data": "2026-12-06T09:20:52+00:00",
+  "id": "Tema 1452",
+  "tipo": "saiu",
+  "texto": "Saiu da lista de pendentes: Cancelado.",
+  "materia": "Efeitos retroativos da gratuidade da justiça"
+ },
+ {
   "data": "2026-12-03T09:30:04+00:00",
   "id": "Tema 1449",
   "tipo": "saiu",
