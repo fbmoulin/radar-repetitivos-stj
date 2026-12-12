@@ -218,9 +218,9 @@
  "Tema 1243": {
   "materia": "Preferência do crédito tributário em execução de terceiro",
   "area": "Execução e coletivas",
-  "alcance": "Só REsp/AREsp (2º grau e STJ)",
-  "observacoes": "",
-  "conferido_em": "2026-11-06",
+  "alcance": "Já julgado: aplicar a tese",
+  "observacoes": "Mérito julgado pela Corte Especial, por unanimidade, em 28/10/2026 (REsp 2.081.493-SP, 2.093.011-SP e 2.093.022-AM, rel. Min. Mauro Campbell Marques). Tese segundo o Informativo de Jurisprudência 913, de 09/12/2026: \"Em se tratando de concurso singular de credores ou concurso particular de preferência, é legítima a habilitação do crédito da Fazenda Pública em relação ao produto decorrente da alienação de bens do devedor, em execução movida por terceiro, independentemente de prévio ajuizamento do executivo fiscal ou da concretização da penhora. Não obstante, o levantamento do valor correspondente condiciona-se ao ajuizamento do respectivo executivo fiscal\". Conferir a tese no acórdão publicado antes de aplicar; a base do STJ ainda dá \"aguardando a publicação do acórdão\". Reclassificação proposta em 12/12/2026, a pedido do juiz, a confirmar na revisão.",
+  "conferido_em": "2026-12-12",
   "ordem_sha1": "608c4e1a6dbefb02310e1909ec389800d8042e4d"
  },
  "Tema 1254": {
