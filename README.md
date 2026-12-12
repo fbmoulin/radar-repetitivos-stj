@@ -31,8 +31,9 @@ A ordem de suspensão vem em texto livre no STJ. Cada uma foi lida no texto inte
 ## Atualização
 
 - `.github/workflows/publicar.yml`: roda todo dia às 06h17 (Brasília), executa `scripts/atualizar.py --baixar` e publica no GitHub Pages.
-- O portal do STJ pode recusar conexões de fora do Brasil, como a dos servidores do GitHub. Nesse caso a tentativa fica registrada como "bloqueado" e a atualização é feita por uma máquina no Brasil com o mesmo script.
-- Proteções: o script não publica se a base vier pequena demais ou se o número de pendentes cair mais de 40% de uma vez.
+- O portal do STJ pode recusar conexões de fora do Brasil, como a dos servidores do GitHub. Nesse caso a tentativa fica registrada como "bloqueado" e a atualização é feita por uma máquina no Brasil com o mesmo script. O workflow aceita o bloqueio por até 3 dias seguidos; no 4º dia seguido ele falha.
+- Proteções: o script não publica se a base vier pequena demais, se não houver nenhum pendente, se o número de pendentes cair mais de 40% de uma vez ou se mais de 30% dos precedentes já classificados voltarem a "A classificar" de uma vez (saída 4). Se a API do portal ou os CSV mudarem de formato (recurso renomeado, JSON sem `result`, arquivo fora de UTF-8, coluna usada que sumiu), sai com 5 e também não publica. Situações ou órgãos que o script não conhece aparecem em `valores_novos` no `data/meta.json`, sem bloquear.
+- Quando o robô falha, o workflow envia só o `data/meta.json` (o site mostra que a última verificação não concluiu), termina vermelho e abre uma issue com o rótulo `radar-alerta`, ou comenta na que já estiver aberta. Quando uma execução volta a terminar com status ok, a issue é comentada e fechada.
 
 Rodar localmente:
 

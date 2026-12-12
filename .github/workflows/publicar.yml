@@ -32,31 +32,132 @@ jobs:
     # de fora do Brasil (os runners do GitHub ficam nos EUA): nesse caso o script
     # registra "bloqueado" em data/meta.json e a atualização fica com a tarefa
     # diária do Mac (scripts/atualizar.py --baixar, com IP brasileiro).
+    # Saídas do script (ver o cabeçalho de scripts/atualizar.py): 0 ok; 3 portal
+    # inacessível, aceito por até LIMITE_DIAS_BLOQUEADO dias seguidos; 4 dados
+    # suspeitos; 5 formato inesperado; 1 erro não previsto. Em falha, só o
+    # data/meta.json é enviado (para o site e o alerta mostrarem o motivo) e o job
+    # termina vermelho.
     if: github.event_name != 'push'
     needs: testes
     runs-on: ubuntu-latest
+    env:
+      # Dias seguidos de portal bloqueado aceitos antes de falhar (SPEC-RADAR-001,
+      # decisão RADAR-D2): 3 dias verdes; no 4º dia seguido o job fica vermelho.
+      LIMITE_DIAS_BLOQUEADO: 3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Baixar e comparar
-        run: python scripts/atualizar.py --baixar --origem "GitHub Actions" || [ $? -eq 3 ]
+        id: coletor
+        run: |
+          set +e
+          python scripts/atualizar.py --baixar --origem "GitHub Actions"
+          codigo=$?
+          set -e
+          falhou=false
+          if [ "$codigo" -eq 3 ]; then
+            dias=$(python -c 'import json; print(json.load(open("data/meta.json"))["ultima_tentativa"].get("dias_seguidos", 1))')
+            if [ "$dias" -gt "$LIMITE_DIAS_BLOQUEADO" ]; then
+              echo "::error::portal do STJ bloqueado há $dias dia(s) seguidos (limite $LIMITE_DIAS_BLOQUEADO)"
+              falhou=true
+            fi
+          elif [ "$codigo" -ne 0 ]; then
+            echo "::error::o coletor saiu com código $codigo"
+            falhou=true
+          fi
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          echo "falhou=$falhou" >> "$GITHUB_OUTPUT"
       - name: Gravar mudanças
+        env:
+          FALHOU: ${{ steps.coletor.outputs.falhou }}
         run: |
           git config user.name "radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data feed.xml
+          if [ "$FALHOU" = "true" ]; then
+            # Nada foi publicado: envia só o registro da tentativa.
+            git add data/meta.json
+            mensagem="dados: falha registrada $(date -u +%Y-%m-%d)"
+          else
+            git add data feed.xml
+            mensagem="dados: atualização automática $(date -u +%Y-%m-%d)"
+          fi
           if git diff --cached --quiet; then
             echo "Sem mudanças."
           else
-            git commit -m "dados: atualização automática $(date -u +%Y-%m-%d)"
+            git commit -m "$mensagem"
             git push
+          fi
+      - name: Falhar se o coletor falhou
+        if: steps.coletor.outputs.falhou == 'true'
+        env:
+          CODIGO: ${{ steps.coletor.outputs.codigo }}
+        run: |
+          echo "::error::o robô não publicou (saída $CODIGO); veja data/meta.json e a issue radar-alerta"
+          exit 1
+
+  alerta:
+    # Abre (ou comenta) uma issue "radar-alerta" quando o robô falha e fecha a
+    # issue aberta quando uma execução volta a terminar com status ok
+    # (SPEC-RADAR-001, R2.3 a R2.5; decisão RADAR-D1).
+    needs: [testes, atualizar]
+    if: ${{ always() && github.event_name != 'push' && needs.atualizar.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULTADO_TESTES: ${{ needs.testes.result }}
+      RESULTADO: ${{ needs.atualizar.result }}
+      EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Abrir, comentar ou fechar o alerta
+        run: |
+          python - <<'PY' > /tmp/tentativa.env
+          import json, shlex
+          try:
+              t = json.load(open("data/meta.json", encoding="utf-8")).get("ultima_tentativa") or {}
+          except (OSError, ValueError):
+              t = {}
+          for chave in ("status", "detalhe", "em"):
+              print(f"T_{chave.upper()}={shlex.quote(str(t.get(chave, '')))}")
+          PY
+          . /tmp/tentativa.env
+          aberta=$(gh issue list --label radar-alerta --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ "$RESULTADO" = "failure" ] || [ "$RESULTADO_TESTES" = "failure" ]; then
+            {
+              echo "O robô diário do radar não publicou."
+              echo
+              echo "- Resultado do job atualizar: $RESULTADO (testes: $RESULTADO_TESTES)"
+              echo "- Status em data/meta.json: ${T_STATUS:-sem registro}"
+              echo "- Detalhe: ${T_DETALHE:-sem registro}"
+              echo "- Tentativa em: ${T_EM:-sem registro}"
+              echo "- Execução: $EXECUCAO"
+            } > /tmp/corpo.md
+            if [ -n "$aberta" ]; then
+              gh issue comment "$aberta" --body-file /tmp/corpo.md
+            else
+              gh label create radar-alerta --color D93F0B --description "Falha do robô diário do radar" 2>/dev/null || true
+              gh issue create --title "Radar: o robô diário falhou" --label radar-alerta --body-file /tmp/corpo.md
+            fi
+          elif [ "$RESULTADO" = "success" ] && [ "$T_STATUS" = "ok" ] && [ -n "$aberta" ]; then
+            gh issue comment "$aberta" --body "Voltou ao normal: a execução $EXECUCAO terminou com status ok (${T_DETALHE})."
+            gh issue close "$aberta"
+          else
+            echo "Nada a fazer (atualizar: $RESULTADO; status: ${T_STATUS:-sem registro}; issue aberta: ${aberta:-nenhuma})."
           fi
 
   pages:
+    # Publica também quando o robô falhou: nesse caso só o data/meta.json mudou, e o
+    # site mostra o aviso "a última verificação não concluiu" com os dados anteriores.
     needs: [testes, atualizar]
-    if: ${{ always() && needs.testes.result == 'success' && needs.atualizar.result != 'failure' }}
+    if: ${{ always() && needs.testes.result == 'success' && needs.atualizar.result != 'cancelled' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
