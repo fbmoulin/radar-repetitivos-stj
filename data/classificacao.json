@@ -202,9 +202,9 @@
  "Tema 1183": {
   "materia": "Rateio de associação de moradores e penhora do bem de família",
   "area": "Imobiliário e condomínio",
-  "alcance": "Texto ambíguo: conferir",
-  "observacoes": "Texto da base: \"suspensão dos processos pendentes perante o Tribunal de origem\" – não deixa claro se alcança o 1º grau.",
-  "conferido_em": "2026-11-06",
+  "alcance": "Suspende o 1º grau",
+  "observacoes": "Suspensão nacional de todos os processos pendentes, individuais ou coletivos (art. 1.037, II, do CPC), segundo o Boletim de Precedentes do STJ n. 100; o TJSP, tribunal de origem (IRDR 33), registra suspensão em 1º e 2º graus. Em julgamento na 2ª Seção, sem tese: vista da Min. Isabel Gallotti em 10/06/2026. A questão é a penhora do bem de família por dívida com associação de moradores. Classificação proposta em 12/12/2026, a confirmar pelo juiz.",
+  "conferido_em": "2026-12-12",
   "ordem_sha1": "7a876f73c51f63b8a893b7a1474e1af1f965c670"
  },
  "Tema 1242": {
@@ -565,6 +565,22 @@
   "alcance": "Sem suspensão",
   "observacoes": "Relevância reconhecida, sem ordem de suspensão no STJ. Classificação aprovada pelo juiz em 21/11/2026; reclassificar se houver afetação com ordem.",
   "conferido_em": "2026-11-21",
+  "ordem_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+ },
+ "Precedente 1490": {
+  "materia": "Bancário: revogação unilateral, pelo correntista, da autorização de débito automático de empréstimo",
+  "area": "Bancário e consumo",
+  "alcance": "Só REsp/AREsp (2º grau e STJ)",
+  "observacoes": "Relevância reconhecida pela 2ª Seção em 26/11/2026 (REsp 2.280.772/DF, rel. Min. Ricardo Villas Bôas Cueva). O ofício do NUGEPNAC suspende só REsp e AREsp no 2º grau e no STJ; a base do STJ ainda não traz o texto da ordem. O 1º grau julga normalmente. Ver Tema 1.085. Classificação proposta em 12/12/2026, a confirmar pelo juiz.",
+  "conferido_em": "2026-12-12",
+  "ordem_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+ },
+ "Precedente 1491": {
+  "materia": "Patente: ação de nulidade na Justiça Federal suspende a ação de infração na Justiça estadual?",
+  "area": "Processo civil",
+  "alcance": "Só REsp/AREsp (2º grau e STJ)",
+  "observacoes": "Relevância reconhecida pela 2ª Seção em 27/11/2026 (REsp 2.216.293/SP, rel. Min. Ricardo Villas Bôas Cueva). O ofício do NUGEPNAC suspende só REsp e AREsp no 2º grau e no STJ; a base do STJ ainda não traz o texto da ordem. O 1º grau segue decidindo a prejudicialidade caso a caso. Classificação proposta em 12/12/2026, a confirmar pelo juiz.",
+  "conferido_em": "2026-12-12",
   "ordem_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
  }
 }
