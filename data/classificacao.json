@@ -202,9 +202,9 @@
  "Tema 1183": {
   "materia": "Rateio de associação de moradores e penhora do bem de família",
   "area": "Imobiliário e condomínio",
-  "alcance": "Texto ambíguo: conferir",
-  "observacoes": "Texto da base: \"suspensão dos processos pendentes perante o Tribunal de origem\" – não deixa claro se alcança o 1º grau.",
-  "conferido_em": "2026-11-06",
+  "alcance": "Suspende o 1º grau",
+  "observacoes": "Suspensão nacional de todos os processos pendentes, individuais ou coletivos (art. 1.037, II, do CPC), segundo o Boletim de Precedentes do STJ n. 100; o TJSP, tribunal de origem (IRDR 33), registra suspensão em 1º e 2º graus. Em julgamento na 2ª Seção, sem tese: vista da Min. Isabel Gallotti em 10/06/2026. A questão é a penhora do bem de família por dívida com associação de moradores. Classificação aprovada pelo juiz em 12/12/2026.",
+  "conferido_em": "2026-12-12",
   "ordem_sha1": "7a876f73c51f63b8a893b7a1474e1af1f965c670"
  },
  "Tema 1242": {
@@ -218,9 +218,9 @@
  "Tema 1243": {
   "materia": "Preferência do crédito tributário em execução de terceiro",
   "area": "Execução e coletivas",
-  "alcance": "Só REsp/AREsp (2º grau e STJ)",
-  "observacoes": "",
-  "conferido_em": "2026-11-06",
+  "alcance": "Já julgado: aplicar a tese",
+  "observacoes": "Mérito julgado pela Corte Especial, por unanimidade, em 28/10/2026 (REsp 2.081.493-SP, 2.093.011-SP e 2.093.022-AM, rel. Min. Mauro Campbell Marques). Tese segundo o Informativo de Jurisprudência 913, de 09/12/2026: \"Em se tratando de concurso singular de credores ou concurso particular de preferência, é legítima a habilitação do crédito da Fazenda Pública em relação ao produto decorrente da alienação de bens do devedor, em execução movida por terceiro, independentemente de prévio ajuizamento do executivo fiscal ou da concretização da penhora. Não obstante, o levantamento do valor correspondente condiciona-se ao ajuizamento do respectivo executivo fiscal\". Conferir a tese no acórdão publicado antes de aplicar; a base do STJ ainda dá \"aguardando a publicação do acórdão\". Reclassificação aprovada pelo juiz em 12/12/2026.",
+  "conferido_em": "2026-12-12",
   "ordem_sha1": "608c4e1a6dbefb02310e1909ec389800d8042e4d"
  },
  "Tema 1254": {
@@ -565,6 +565,22 @@
   "alcance": "Sem suspensão",
   "observacoes": "Relevância reconhecida, sem ordem de suspensão no STJ. Classificação aprovada pelo juiz em 21/11/2026; reclassificar se houver afetação com ordem.",
   "conferido_em": "2026-11-21",
+  "ordem_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+ },
+ "Precedente 1490": {
+  "materia": "Bancário: revogação unilateral, pelo correntista, da autorização de débito automático de empréstimo",
+  "area": "Bancário e consumo",
+  "alcance": "Só REsp/AREsp (2º grau e STJ)",
+  "observacoes": "Tema de relevância 1.490/STJ: relevância reconhecida pela 2ª Seção, por unanimidade, na sessão virtual de 04/11 a 11/11/2026 (ProRQF no REsp 2.280.772/DF, rel. Min. Ricardo Villas Bôas Cueva; acórdão publicado no DJEN em 26/11/2026). A ordem suspende só os REsp e AREsp nos TJs, TRFs e no STJ (art. 1.035-A, § 7º, do CPC), conforme a certidão de julgamento e o acórdão; a base do STJ ainda não traz o texto da ordem. O 1º grau julga normalmente. Ver Tema 1.085. Classificação aprovada pelo juiz em 12/12/2026.",
+  "conferido_em": "2026-12-12",
+  "ordem_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+ },
+ "Precedente 1491": {
+  "materia": "Patente: ação de nulidade na Justiça Federal suspende a ação estadual de infração ou abstenção de uso?",
+  "area": "Outros",
+  "alcance": "Só REsp/AREsp (2º grau e STJ)",
+  "observacoes": "Disputa de patente. Tema de relevância 1.491/STJ: afetação na sessão virtual de 11/11 a 18/11/2026, registrada em 27/11/2026 (REsp 2.216.293/SP, rel. Min. Ricardo Villas Bôas Cueva; 2ª Seção). Questão: se a ação de nulidade de patente na Justiça Federal, com intervenção do INPI, suspende automaticamente a ação estadual de infração ou abstenção de uso (art. 313, V, \"a\", do CPC e Lei 9.279/96), conforme a página de Precedentes Qualificados do STJ. O ofício do NUGEPNAC suspende só REsp e AREsp no 2º grau e no STJ; a base do STJ ainda não traz o texto da ordem. O 1º grau segue decidindo a prejudicialidade caso a caso. Classificação aprovada pelo juiz em 12/12/2026.",
+  "conferido_em": "2026-12-12",
   "ordem_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
  }
 }
