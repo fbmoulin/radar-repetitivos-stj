@@ -26,6 +26,11 @@ jobs:
           python-version: "3.12"
       - run: pip install pytest
       - run: python -m pytest tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testes do site (frescor.js)
+        run: node --test tests/*.test.mjs
 
   atualizar:
     # Só no agendamento ou no disparo manual. O portal do STJ pode recusar IPs
@@ -169,7 +174,7 @@ jobs:
       - name: Montar o site
         run: |
           mkdir _site
-          cp index.html feed.xml _site/
+          cp index.html frescor.js feed.xml _site/
           cp -r data _site/data
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
