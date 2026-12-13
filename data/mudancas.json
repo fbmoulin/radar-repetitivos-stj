@@ -1,5 +1,19 @@
 [
  {
+  "data": "2026-12-13T09:24:50+00:00",
+  "id": "Controvérsia 826",
+  "tipo": "situacao",
+  "texto": "Situação: Pendente → Em Afetação.",
+  "materia": "Liquidação prévia no cumprimento de sentença coletiva"
+ },
+ {
+  "data": "2026-12-13T09:24:50+00:00",
+  "id": "Tema 1463",
+  "tipo": "situacao",
+  "texto": "Situação: Afetado → Em Julgamento.",
+  "materia": "Plano de saúde: musicoterapia para TEA"
+ },
+ {
   "data": "2026-12-12T09:24:33+00:00",
   "id": "Precedente 1490",
   "tipo": "alcance",
