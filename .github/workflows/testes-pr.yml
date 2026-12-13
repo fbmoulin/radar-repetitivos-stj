@@ -1,0 +1,26 @@
+name: Testes (PR)
+
+# Roda só os testes em pull request. O publicar.yml não tem gatilho de PR de
+# propósito: nele, o job "atualizar" rodaria em qualquer evento que não seja push.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testes do site (frescor.js e vigia)
+        run: node --test tests/*.test.mjs
