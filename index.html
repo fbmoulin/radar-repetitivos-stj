@@ -256,6 +256,7 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="padding:16px">Esta página precisa de JavaScript para mostrar os dados. Os arquivos estão em <a href="data/precedentes.json">data/precedentes.json</a>.</p></noscript>
 
+<script src="frescor.js"></script>
 <script>
 (() => {
   'use strict';
@@ -319,16 +320,22 @@ footer{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padd
     const tot = P.length, s1 = c['Suspende o 1º grau'] || 0;
     $('#take').replaceChildren('Dos ', h('b', null, nf.format(tot)), ' precedentes pendentes na 2ª Seção e na Corte Especial, ', h('b', null, nf.format(s1)), ' suspendem processos no 1º grau. Nos demais, o juízo decide normalmente e acompanha a tese.');
     const t = META.ultima_tentativa || {};
-    const dias = META.atualizado_em ? Math.floor((Date.now() - new Date(META.atualizado_em)) / 864e5) : null;
+    // "Publicado em" só muda quando há mudança: a idade dele não marca nada (R3.3).
+    // O frescor olha a última verificação do robô e a data da base do STJ (frescor.js).
+    const f = typeof window.frescor === 'function' ? window.frescor(META, new Date()) : { avisos: [], verificacaoVelha: false, baseVelha: false };
     $('#fresh').replaceChildren(
-      h('span', { class: dias != null && dias > 10 ? 'stale' : '' }, 'Publicado em ' + data(META.atualizado_em)),
-      META.base_stj ? h('span', null, 'Base do STJ de ' + data(META.base_stj)) : null,
+      h('span', null, 'Publicado em ' + data(META.atualizado_em)),
+      META.base_stj ? h('span', { class: f.baseVelha ? 'stale' : '' }, 'Base do STJ de ' + data(META.base_stj)) : null,
       META.classificacao_conferida_em ? h('span', null, 'Classificação conferida em ' + data(META.classificacao_conferida_em)) : null,
-      t.em ? h('span', { class: t.status === 'ok' ? '' : 'stale' }, 'Última verificação em ' + data(t.em)) : null
+      t.em ? h('span', { class: t.status === 'ok' && !f.verificacaoVelha ? '' : 'stale' }, 'Última verificação em ' + data(t.em)) : null
     );
-    $('#alert').replaceChildren(t.status && t.status !== 'ok'
-      ? h('p', { class: 'alert', role: 'status' }, 'A última verificação da base do STJ não concluiu (' + (t.status === 'bloqueado' ? 'portal inacessível' : 'dados recusados') + '). Os dados abaixo são da publicação anterior.')
-      : '');
+    const STATUS = { bloqueado: 'portal inacessível', formato: 'formato inesperado no portal' };
+    $('#alert').replaceChildren(
+      t.status && t.status !== 'ok'
+        ? h('p', { class: 'alert', role: 'status' }, 'A última verificação da base do STJ não concluiu (' + (STATUS[t.status] || 'dados recusados') + '). Os dados abaixo são da publicação anterior.')
+        : '',
+      ...f.avisos.map((a) => h('p', { class: 'alert', role: 'status' }, a.texto))
+    );
     const novas = M.filter((m) => m.data === META.atualizado_em && m.tipo !== 'base').length;
     $('#badge-mud').textContent = novas ? nf.format(novas) : '';
   }

@@ -1,0 +1,78 @@
+name: Vigia do robô
+
+# Checagem que não depende do job diário (SPEC-RADAR-001, R4.1; decisão RADAR-D3 (a)).
+# Lê o data/meta.json publicado no GitHub Pages e abre (ou comenta) a issue
+# "radar-alerta" quando a última verificação do robô passou de 36 horas, ou quando o
+# site não responde. Não grava nada no repositório e não publica nada.
+# Limite: se o GitHub Actions inteiro parar, este vigia para junto; para cobrir isso,
+# somar a opção (c) de RADAR-D3 (a tarefa diária do Mac confere o meta.json).
+
+on:
+  schedule:
+    - cron: "7 15 * * *" # 12h07 em Brasília, longe do robô das 06h17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      META_URL: https://fbmoulin.github.io/radar-repetitivos-stj/data/meta.json
+      EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Conferir o meta.json publicado
+        id: conferir
+        run: |
+          set +e
+          curl -fsSL --retry 3 --retry-delay 20 -H 'Cache-Control: no-cache' "$META_URL?t=$(date +%s)" -o /tmp/meta.json
+          baixou=$?
+          set -e
+          if [ "$baixou" -ne 0 ]; then
+            echo "velha=true" >> "$GITHUB_OUTPUT"
+            echo "texto=O site não respondeu ao pedir $META_URL (curl saiu com $baixou)." >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          resultado=$(node scripts/vigia.mjs /tmp/meta.json || true)
+          echo "$resultado"
+          echo "velha=$(printf '%s' "$resultado" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).velha))')" >> "$GITHUB_OUTPUT"
+          {
+            echo "texto<<FIM_TEXTO"
+            printf '%s' "$resultado" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).texto))'
+            echo "FIM_TEXTO"
+          } >> "$GITHUB_OUTPUT"
+      - name: Abrir ou comentar o alerta
+        if: steps.conferir.outputs.velha == 'true'
+        env:
+          TEXTO: ${{ steps.conferir.outputs.texto }}
+        run: |
+          {
+            echo "O vigia não encontrou verificação recente do robô diário."
+            echo
+            echo "- $TEXTO"
+            echo "- Execução do vigia: $EXECUCAO"
+            echo "- Workflows do robô: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/publicar.yml"
+          } > /tmp/corpo.md
+          aberta=$(gh issue list --label radar-alerta --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$aberta" ]; then
+            gh issue comment "$aberta" --body-file /tmp/corpo.md
+          else
+            gh label create radar-alerta --color D93F0B --description "Falha do robô diário do radar" 2>/dev/null || true
+            gh issue create --title "Radar: o robô diário parou de verificar" --label radar-alerta --body-file /tmp/corpo.md
+          fi
+          echo "::error::$TEXTO"
+          exit 1

@@ -34,6 +34,8 @@ A ordem de suspensão vem em texto livre no STJ. Cada uma foi lida no texto inte
 - O portal do STJ pode recusar conexões de fora do Brasil, como a dos servidores do GitHub. Nesse caso a tentativa fica registrada como "bloqueado" e a atualização é feita por uma máquina no Brasil com o mesmo script. O workflow aceita o bloqueio por até 3 dias seguidos; no 4º dia seguido ele falha.
 - Proteções: o script não publica se a base vier pequena demais, se não houver nenhum pendente, se o número de pendentes cair mais de 40% de uma vez ou se mais de 30% dos precedentes já classificados voltarem a "A classificar" de uma vez (saída 4). Se a API do portal ou os CSV mudarem de formato (recurso renomeado, JSON sem `result`, arquivo fora de UTF-8, coluna usada que sumiu), sai com 5 e também não publica. Situações ou órgãos que o script não conhece aparecem em `valores_novos` no `data/meta.json`, sem bloquear.
 - Quando o robô falha, o workflow envia só o `data/meta.json` (o site mostra que a última verificação não concluiu), termina vermelho e abre uma issue com o rótulo `radar-alerta`, ou comenta na que já estiver aberta. Quando uma execução volta a terminar com status ok, a issue é comentada e fechada.
+- A página avisa quando a última verificação do robô passou de 36 horas ou quando a base do STJ não muda há mais de 7 dias (regra em `frescor.js`, testada em `tests/frescor.test.mjs`). "Publicado em" só muda quando os dados mudam, por isso não acende aviso sozinho.
+- `.github/workflows/vigia.yml`: todo dia às 12h07 (Brasília), lê o `data/meta.json` publicado e abre ou comenta a issue `radar-alerta` se a última verificação passou de 36 horas ou se o site não responde. Não cobre o GitHub Actions inteiro parado.
 
 Rodar localmente:
 
@@ -41,6 +43,7 @@ Rodar localmente:
 python3 scripts/atualizar.py --baixar          # baixa do portal do STJ
 python3 scripts/atualizar.py --temas temas.csv --processos processos.csv --base-stj 2026-11-13
 python3 -m pytest tests -q
+node --test tests/*.test.mjs                 # frescor.js e vigia
 python3 -m http.server 8000                    # abre em http://localhost:8000
 ```
 
