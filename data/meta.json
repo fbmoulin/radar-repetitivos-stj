@@ -1,6 +1,6 @@
 {
  "atualizado_em": "2026-12-13T09:24:50+00:00",
- "base_stj": "2026-12-13T11:24:31.769245",
+ "base_stj": "2026-12-14T12:18:02.328826",
  "contagens": {
   "total": 62,
   "por_grupo": {
@@ -12,7 +12,7 @@
  },
  "classificacao_conferida_em": "2026-12-12",
  "ultima_tentativa": {
-  "em": "2026-12-14T09:31:20+00:00",
+  "em": "2026-12-15T09:27:47+00:00",
   "status": "ok",
   "detalhe": "0 mudança(s) · GitHub Actions"
  },
