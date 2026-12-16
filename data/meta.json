@@ -12,9 +12,11 @@
  },
  "classificacao_conferida_em": "2026-12-12",
  "ultima_tentativa": {
-  "em": "2026-12-15T09:27:47+00:00",
-  "status": "ok",
-  "detalhe": "0 mudança(s) · GitHub Actions"
+  "em": "2026-12-16T09:22:52+00:00",
+  "status": "bloqueado",
+  "detalhe": "HTTPError: 403",
+  "bloqueado_desde": "2026-12-16T09:22:52+00:00",
+  "dias_seguidos": 1
  },
  "valores_novos": {
   "situacao": [
