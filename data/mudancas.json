@@ -1,5 +1,12 @@
 [
  {
+  "data": "2026-12-18T09:21:31+00:00",
+  "id": "Tema 1396",
+  "tipo": "situacao",
+  "texto": "Situação: Afetado → Em Julgamento.",
+  "materia": "Interesse de agir: prévia tentativa extrajudicial em consumo"
+ },
+ {
   "data": "2026-12-13T09:24:50+00:00",
   "id": "Controvérsia 826",
   "tipo": "situacao",
