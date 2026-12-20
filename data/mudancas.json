@@ -1,5 +1,19 @@
 [
  {
+  "data": "2026-12-20T09:20:59+00:00",
+  "id": "Tema 1471",
+  "tipo": "situacao",
+  "texto": "Situação: Afetado → Mérito Julgado.",
+  "materia": "Previdência privada fechada: prescrição na revisão de empréstimo"
+ },
+ {
+  "data": "2026-12-20T09:20:59+00:00",
+  "id": "Tema 1423",
+  "tipo": "saiu",
+  "texto": "Saiu da lista de pendentes: Acórdão Publicado. Tese: É inadmissível recurso especial interposto diretamente contra decisão monocrática de relator proferida em segunda instância, por ausência de exaurimento da instância ordinária.",
+  "materia": "REsp contra decisão monocrática de 2º grau"
+ },
+ {
   "data": "2026-12-18T09:21:31+00:00",
   "id": "Tema 1396",
   "tipo": "situacao",
