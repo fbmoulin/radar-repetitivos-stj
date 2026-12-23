@@ -1,5 +1,40 @@
 [
  {
+  "data": "2026-12-23T09:22:13+00:00",
+  "id": "Precedente 1504",
+  "tipo": "novo",
+  "texto": "Entrou na lista (Relevância reconhecida).",
+  "materia": "Definir se a ausência de manifestação do Judiciário quanto ao pedido de gratuidade de justiça leva à conclusão de seu de"
+ },
+ {
+  "data": "2026-12-23T09:22:13+00:00",
+  "id": "Precedente 1510",
+  "tipo": "novo",
+  "texto": "Entrou na lista (Relevância reconhecida).",
+  "materia": "Saber se os créditos garantidos por alienação fiduciária de veículos estão excluídos dos efeitos do processo de recupera"
+ },
+ {
+  "data": "2026-12-23T09:22:13+00:00",
+  "id": "Precedente 1511",
+  "tipo": "novo",
+  "texto": "Entrou na lista (Relevância reconhecida).",
+  "materia": "Definir se a devolução do Aviso de Recebimento (AR) com a anotação \"não procurado\" é eficaz para comprovar a mora do dev"
+ },
+ {
+  "data": "2026-12-23T09:22:13+00:00",
+  "id": "Tema 1450",
+  "tipo": "saiu",
+  "texto": "Saiu da lista de pendentes: Cancelado.",
+  "materia": "Deferimento tácito da gratuidade da justiça"
+ },
+ {
+  "data": "2026-12-23T09:22:13+00:00",
+  "id": "Tema 1471",
+  "tipo": "saiu",
+  "texto": "Saiu da lista de pendentes: não consta mais da base.",
+  "materia": "Previdência privada fechada: prescrição na revisão de empréstimo"
+ },
+ {
   "data": "2026-12-20T09:20:59+00:00",
   "id": "Tema 1471",
   "tipo": "situacao",
